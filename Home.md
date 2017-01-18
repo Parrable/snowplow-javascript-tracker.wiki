@@ -1,1 +1,3 @@
-Welcome to the snowplow-javascript-tracker wiki!
+Welcome to the Parrable patch of the snowplow-javascript-tracker.
+
+

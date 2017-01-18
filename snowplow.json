@@ -1,0 +1,52 @@
+{
+  "schema": "iglu:com.snowplowanalytics.snowplow.enrichments/api_request_enrichment_config/jsonschema/1-0-0",
+
+  "data": {
+    "enabled": true,
+    "vendor": "com.snowplowanalytics.snowplow.enrichments",
+    "name": "api_request_enrichment_config",
+    "parameters": {
+      "inputs": [
+        {
+          "key": "email",
+          "json": {
+            "field": "unstruct_event",
+            "schemaCriterion": "iglu:com.snowplowanalytics.snowplow-website/trial_form_submitted/jsonschema/*-*-*",
+            "jsonPath": "$.email"
+          }
+        }
+      ],
+      "api": {
+        "http": {
+          "method": "GET",
+          "uri": "https://person-stream.clearbit.com/v2/combined/find?email={{"{{email}}"}}",
+          "timeout": 15000,
+          "authentication": {
+            "httpBasic": {
+              "username": "{{secret "clearbit-api-key"}}",
+              "password": ""
+            }
+          }
+        }
+      },
+      "outputs": [ 
+        {
+          "schema": "iglu:com.clearbit.enrichment/person/jsonschema/1-0-0",
+          "json": {
+            "jsonPath": "$.person"
+          }
+        },
+        {
+          "schema": "iglu:com.clearbit.enrichment/company/jsonschema/1-0-0",
+          "json": {
+            "jsonPath": "$.company"
+          }
+        }        
+      ],
+      "cache": {
+        "size": 200,
+        "ttl": 6000
+      }
+    }
+  }
+}
